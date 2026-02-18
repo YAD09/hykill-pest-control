@@ -1,0 +1,7 @@
+{
+  "name": "Zenith Pest Control - Navi Mumbai's Premier Shield",
+  "description": "A high-end pest control service website with a luxury dark-mode aesthetic, featuring real-time CTAs, transparent pricing, and local SEO optimizations.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

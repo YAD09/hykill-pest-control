@@ -54,34 +54,34 @@ const Navbar: React.FC<{ scrolled: boolean }> = ({ scrolled }) => (
   <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${scrolled ? 'glass border-b border-white/5 py-3' : 'bg-transparent py-5'}`}>
     {/* Top info bar */}
     <div className={`transition-all overflow-hidden ${scrolled ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'}`}>
-      <div className="container mx-auto px-6 flex items-center justify-between text-[10px] uppercase tracking-[0.15em] text-white/40 font-bold pb-3 border-b border-white/5 mb-3">
+      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between text-[9px] md:text-[10px] uppercase tracking-[0.15em] text-white/40 font-bold pb-2 md:pb-3 border-b border-white/5 mb-2 md:mb-3">
         <div className="hidden md:flex items-center gap-6">
           <span className="flex items-center gap-1.5"><BadgeCheck className="w-3 h-3 text-emerald-400" /> Govt. Licensed</span>
           <span className="flex items-center gap-1.5"><Leaf className="w-3 h-3 text-emerald-400" /> WHO Approved Chemicals</span>
           <span className="flex items-center gap-1.5"><ShieldCheck className="w-3 h-3 text-emerald-400" /> Safe for Kids & Pets</span>
         </div>
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5"><Clock className="w-3 h-3 text-yellow-400 animate-pulse" /> 24/7 Emergency Service</span>
+        <div className="flex items-center justify-between w-full md:w-auto gap-4">
+          <span className="flex items-center gap-1.5"><Clock className="w-3 h-3 text-yellow-400 animate-pulse" /> <span className="hidden sm:inline">24/7 Emergency Service</span><span className="sm:hidden">24/7 Support</span></span>
           <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`} className="flex items-center gap-1.5 text-white hover:text-emerald-400 transition-colors">
             <Phone className="w-3 h-3" /> {siteConfig.contact.phone}
           </a>
         </div>
       </div>
     </div>
-    <div className="container mx-auto px-6 flex items-center justify-between">
-      <div className="flex items-center gap-10">
-        <a href="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center transition-all group-hover:rotate-6 group-hover:scale-110 shadow-lg shadow-emerald-500/20 overflow-hidden">
+    <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
+      <div className="flex items-center gap-3 md:gap-10">
+        <a href="/" className="flex items-center gap-2 group">
+          <div className="w-8 h-8 md:w-10 md:h-10 bg-emerald-500 rounded-lg md:rounded-xl flex items-center justify-center transition-all group-hover:rotate-6 group-hover:scale-110 shadow-lg shadow-emerald-500/20 overflow-hidden shrink-0">
             {/* If logo is available, show image, else show icon. Since we have a URL in config, try image first */}
             {siteConfig.brand.logo ? (
-              <img src={siteConfig.brand.logo} alt="Logo" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement!.innerHTML = '<Shield class="text-black w-5 h-5" />'; }} />
+              <img src={siteConfig.brand.logo} alt="Logo" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement!.innerHTML = '<Shield class="text-black w-4 h-4 md:w-5 md:h-5" />'; }} />
             ) : (
-              <Shield className="text-black w-5 h-5" />
+              <Shield className="text-black w-4 h-4 md:w-5 md:h-5" />
             )}
           </div>
           <div className="flex flex-col leading-none">
-            <span className="text-lg font-bold tracking-tight text-white">{siteConfig.brand.name}</span>
-            <span className="text-[8px] uppercase tracking-[0.3em] text-white/30 font-bold">Pest Control</span>
+            <span className="text-xs md:text-lg font-bold tracking-tight text-white whitespace-nowrap">{siteConfig.brand.name}</span>
+            <span className="text-[7px] md:text-[8px] uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/30 font-bold">Pest Control</span>
           </div>
         </a>
         <nav className="hidden lg:flex items-center gap-8">
@@ -97,12 +97,12 @@ const Navbar: React.FC<{ scrolled: boolean }> = ({ scrolled }) => (
           ))}
         </nav>
       </div>
-      <div className="flex items-center gap-3">
-        <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`} className="hidden sm:flex items-center gap-2 text-[11px] font-bold text-white hover:text-emerald-400 uppercase tracking-widest transition-colors px-5 py-3 border border-white/10 rounded-xl hover:border-emerald-500/30">
-          <Phone className="w-3.5 h-3.5" /> Call Now
+      <div className="flex items-center gap-2 md:gap-3">
+        <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`} className="flex items-center gap-2 text-[10px] md:text-[11px] font-bold text-white hover:text-emerald-400 uppercase tracking-widest transition-colors px-2.5 md:px-5 py-2 md:py-3 border border-white/10 rounded-lg md:rounded-xl hover:border-emerald-500/30">
+          <Phone className="w-3 md:w-3.5 h-3 md:h-3.5" /> <span className="hidden xs:inline">Call</span>
         </a>
-        <a href={`https://wa.me/${siteConfig.contact.whatsapp}?text=Hi%2C%20I%20need%20pest%20control%20service.%20Please%20share%20details.`} target="_blank" rel="noopener noreferrer" className="bg-emerald-500 text-black text-[11px] font-bold px-6 py-3 rounded-xl uppercase tracking-widest hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/25 flex items-center gap-2">
-          <MessageCircle className="w-3.5 h-3.5" /> Free Inspection
+        <a href={`https://wa.me/${siteConfig.contact.whatsapp}?text=Hi%2C%20I%20need%20pest%20control%20service.%20Please%20share%20details.`} target="_blank" rel="noopener noreferrer" className="bg-emerald-500 text-black text-[9px] md:text-[10px] lg:text-[11px] font-bold px-3 md:px-6 py-2 md:py-3 rounded-lg md:rounded-xl uppercase tracking-widest hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/25 flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
+          <MessageCircle className="w-3 md:w-3.5 h-3 md:h-3.5" /> <span className="hidden xss:inline sm:inline">Free Inspection</span><span className="xss:hidden sm:hidden">Free Quote</span>
         </a>
       </div>
     </div>
@@ -463,29 +463,29 @@ const App: React.FC = () => {
       </footer>
 
       {/* ═══════════ STICKY CONVERSION BUTTONS ═══════════ */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-6 z-[200] flex gap-3 animate-fade-in">
+      <div className="fixed bottom-4 md:bottom-6 left-2 right-2 md:left-auto md:translate-x-0 md:right-6 z-[200] flex gap-2 md:gap-3 justify-center md:justify-end animate-fade-in">
         <a
           href={`https://wa.me/${siteConfig.contact.whatsapp}?text=Hi%2C%20I%20need%20pest%20control%20help.`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp"
-          className="h-16 px-6 bg-[#25D366] rounded-2xl flex items-center justify-center text-white hover:bg-[#20bd5a] transition-all group shadow-lg shadow-[#25D366]/30 gap-3"
+          className="h-12 md:h-16 px-3 md:px-6 bg-[#25D366] rounded-xl md:rounded-2xl flex items-center justify-center text-white hover:bg-[#20bd5a] transition-all group shadow-lg shadow-[#25D366]/30 gap-2 md:gap-3 flex-1 md:flex-none max-w-[180px] md:max-w-none"
         >
-          <MessageCircle className="w-6 h-6" />
+          <MessageCircle className="w-5 h-5 md:w-6 md:h-6" />
           <div className="flex flex-col items-start leading-none">
-            <span className="text-[9px] font-bold uppercase tracking-widest mb-0.5 opacity-80">Chat on</span>
-            <span className="text-base font-bold">WhatsApp</span>
+            <span className="text-[7px] md:text-[9px] font-bold uppercase tracking-widest mb-0.5 opacity-80">Chat on</span>
+            <span className="text-xs md:text-base font-bold">WhatsApp</span>
           </div>
         </a>
         <a
           href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
           aria-label="Call now"
-          className="h-16 px-6 bg-emerald-500 rounded-2xl flex items-center justify-center text-black hover:bg-emerald-400 transition-all group shadow-lg shadow-emerald-500/30 gap-3"
+          className="h-12 md:h-16 px-3 md:px-6 bg-emerald-500 rounded-xl md:rounded-2xl flex items-center justify-center text-black hover:bg-emerald-400 transition-all group shadow-lg shadow-emerald-500/30 gap-2 md:gap-3 flex-1 md:flex-none max-w-[180px] md:max-w-none"
         >
-          <Phone className="w-6 h-6" />
+          <Phone className="w-5 h-5 md:w-6 md:h-6" />
           <div className="flex flex-col items-start leading-none">
-            <span className="text-[9px] font-bold uppercase tracking-widest mb-0.5 opacity-60">Call Now</span>
-            <span className="text-base font-bold">Free Quote</span>
+            <span className="text-[7px] md:text-[9px] font-bold uppercase tracking-widest mb-0.5 opacity-60">Call Now</span>
+            <span className="text-xs md:text-base font-bold">Free Quote</span>
           </div>
         </a>
       </div>
